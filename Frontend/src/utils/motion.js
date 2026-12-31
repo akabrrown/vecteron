@@ -3,11 +3,14 @@ import { useEffect } from 'react'
 const REVEAL_SELECTORS = [
   '.section-heading',
   '.home-section-head',
+  '.home-trust-inner > span',
   '.home-cap-card',
   '.home-vertical-card',
   '.home-industry-tile',
   '.home-why-copy',
   '.home-why-media',
+  '.home-reason-item',
+  '.home-process-track',
   '.home-process-step',
   '.home-stack-pill',
   '.home-story-card',
@@ -21,6 +24,7 @@ const REVEAL_SELECTORS = [
   '.careers-copy',
   '.careers-media',
   '.about-faq-head',
+  '.domain-head',
   '.service-card',
   '.practice-card',
   '.security-item',
@@ -29,6 +33,7 @@ const REVEAL_SELECTORS = [
   '.services-cta-inner',
   '.solutions-overview-grid',
   '.solutions-section-head',
+  '.solutions-principles > li',
   '.solutions-capability-card',
   '.solutions-industry-card',
   '.solutions-cta-inner',
@@ -47,9 +52,11 @@ const REVEAL_SELECTORS = [
 ].join(', ')
 
 const STAGGER_CONTAINERS = [
+  '.home-trust-inner',
   '.home-cap-grid',
   '.home-vertical-cards',
   '.home-industry-strip',
+  '.home-reasons-grid',
   '.home-process-track',
   '.home-stack-pills',
   '.home-stories-grid',
@@ -59,6 +66,7 @@ const STAGGER_CONTAINERS = [
   '.benefits',
   '.service-card-grid',
   '.practice-grid',
+  '.solutions-principles',
   '.solutions-capability-grid',
   '.solutions-industry-grid',
   '.resources-category-grid',
@@ -81,7 +89,7 @@ export function useMotionEngine(pageKey) {
 
     root.classList.add('motion-ready')
 
-    // 1. Scroll progress hairline + subtle hero grid parallax
+    // 1. Scroll progress hairline + subtle hero parallax
     let rafId = null
     function updateScrollVars() {
       rafId = null
@@ -103,13 +111,29 @@ export function useMotionEngine(pageKey) {
     window.addEventListener('resize', onScroll, { passive: true })
 
     // 2. Assign stagger indices to sibling items inside grid/list containers
+    const settleTimers = []
     STAGGER_CONTAINERS.forEach(selector => {
       document.querySelectorAll(selector).forEach(container => {
         Array.from(container.children).forEach((child, idx) => {
-          child.style.setProperty('--stagger-delay', `${Math.min(idx * 65, 360)}ms`)
+          child.style.setProperty('--stagger-delay', `${Math.min(idx * 60, 360)}ms`)
         })
       })
     })
+
+    function revealElement(el, immediate = false) {
+      if (immediate) {
+        el.style.setProperty('--stagger-delay', '0ms')
+        el.classList.add('is-revealed', 'is-reveal-settled')
+        return
+      }
+      el.classList.add('is-revealed')
+      const delayMs = parseInt(el.style.getPropertyValue('--stagger-delay') || '0', 10) || 0
+      const timer = window.setTimeout(() => {
+        el.style.setProperty('--stagger-delay', '0ms')
+        el.classList.add('is-reveal-settled')
+      }, 700 + delayMs)
+      settleTimers.push(timer)
+    }
 
     // 3. IntersectionObserver for scroll reveals
     const targets = Array.from(document.querySelectorAll(REVEAL_SELECTORS))
@@ -123,24 +147,24 @@ export function useMotionEngine(pageKey) {
         entries => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed')
+              revealElement(entry.target, false)
               revealObserver.unobserve(entry.target)
             }
           })
         },
-        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
       )
 
       targets.forEach(el => {
         const rect = el.getBoundingClientRect()
-        if (rect.top < window.innerHeight * 0.92) {
-          el.classList.add('is-revealed')
+        if (rect.top < window.innerHeight * 0.94) {
+          revealElement(el, true)
         } else {
           revealObserver.observe(el)
         }
       })
     } else {
-      targets.forEach(el => el.classList.add('is-revealed'))
+      targets.forEach(el => revealElement(el, true))
     }
 
     // 4. Active section scroll-spy for Services sidebar
@@ -176,6 +200,7 @@ export function useMotionEngine(pageKey) {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       if (rafId !== null) window.cancelAnimationFrame(rafId)
+      settleTimers.forEach(t => window.clearTimeout(t))
       if (revealObserver) revealObserver.disconnect()
       if (spyObserver) spyObserver.disconnect()
     }
