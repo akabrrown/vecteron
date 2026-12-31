@@ -187,9 +187,10 @@
 
 .resources-guide-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
   margin-bottom: 12px;
 }
 
@@ -419,16 +420,46 @@
 }
 
 @media (max-width: 600px) {
+  .resources-hero {
+    padding-top: 104px;
+    padding-bottom: 44px;
+    gap: 28px;
+  }
+
   .resources-hero h1 {
-    font-size: 34px;
-    letter-spacing: -1.4px;
+    font-size: 32px;
+    letter-spacing: -1.3px;
+  }
+
+  .resources-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .resources-hero-actions .button {
+    width: 100%;
+  }
+
+  .resources-hero-link {
+    align-self: flex-start;
+    padding-block: 6px;
   }
 
   .resources-category-grid {
     grid-template-columns: 1fr;
   }
 
+  .resources-download-card .button,
+  .resources-cta-inner .button {
+    width: 100%;
+  }
+
+  .resources-cta {
+    padding-bottom: 60px;
+  }
+
   .resources-cta-inner {
-    padding: 30px 24px;
+    padding: 28px 22px;
   }
 }

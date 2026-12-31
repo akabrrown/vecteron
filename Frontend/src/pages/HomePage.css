@@ -512,9 +512,10 @@
 
 .home-story-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   margin-bottom: 12px;
 }
 
@@ -724,9 +725,50 @@
 }
 
 @media (max-width: 600px) {
+  .home-hero {
+    padding-top: 104px;
+  }
+
+  .home-hero-layout {
+    padding-bottom: 44px;
+    gap: 28px;
+  }
+
   .home-hero h1 {
-    font-size: 36px;
-    letter-spacing: -1.5px;
+    font-size: 34px;
+    letter-spacing: -1.4px;
+  }
+
+  .home-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-hero-actions .button,
+  .home-hero-secondary {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .home-trust-inner {
+    justify-content: center;
+    gap: 12px 20px;
+  }
+
+  .home-trust-inner span {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .home-capabilities,
+  .home-industries,
+  .home-why,
+  .home-process,
+  .home-stack,
+  .home-stories,
+  .home-insights {
+    padding-top: 56px;
+    padding-bottom: 56px;
   }
 
   .home-cap-grid,
@@ -738,7 +780,23 @@
     grid-template-columns: 1fr;
   }
 
+  .home-process-step p {
+    max-width: 34ch;
+  }
+
+  .home-story-body {
+    padding: 22px 20px 24px;
+  }
+
+  .home-cta {
+    padding-bottom: 60px;
+  }
+
   .home-cta-banner {
-    padding: 44px 24px;
+    padding: 40px 22px;
+  }
+
+  .home-cta-button {
+    width: 100%;
   }
 }

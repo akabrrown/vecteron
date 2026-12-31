@@ -371,9 +371,30 @@
 }
 
 @media (max-width: 640px) {
+  .solutions-hero {
+    padding-top: 104px;
+    padding-bottom: 44px;
+    gap: 28px;
+  }
+
   .solutions-hero-copy h1 {
-    font-size: 34px;
-    letter-spacing: -1.4px;
+    font-size: 32px;
+    letter-spacing: -1.3px;
+  }
+
+  .solutions-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .solutions-hero-actions .button {
+    width: 100%;
+  }
+
+  .solutions-inline-link {
+    align-self: flex-start;
+    padding-block: 6px;
   }
 
   .solutions-capability-grid,
@@ -381,7 +402,16 @@
     grid-template-columns: 1fr;
   }
 
+  .solutions-cta {
+    padding-top: 52px;
+    padding-bottom: 60px;
+  }
+
   .solutions-cta-inner {
-    padding: 30px 24px;
+    padding: 28px 22px;
+  }
+
+  .solutions-cta-inner .button {
+    width: 100%;
   }
 }

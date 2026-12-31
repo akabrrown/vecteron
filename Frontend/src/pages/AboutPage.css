@@ -468,18 +468,38 @@
 }
 
 @media (max-width: 600px) {
+  .about-hero {
+    padding-top: 104px;
+    padding-bottom: 40px;
+  }
+
   .about-hero h1 {
-    font-size: 36px;
-    letter-spacing: -1.5px;
+    font-size: 34px;
+    letter-spacing: -1.4px;
+  }
+
+  .about-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .about-hero-actions .button {
+    width: 100%;
+  }
+
+  .about-hero-link {
+    align-self: flex-start;
+    padding-block: 6px;
   }
 
   .value-block {
-    padding: 32px 24px;
+    padding: 28px 20px;
   }
 
   .leadership-section,
   .careers-section {
-    padding: 60px 0;
+    padding: 56px 0;
   }
 
   .leader-grid,
@@ -487,10 +507,14 @@
     grid-template-columns: 1fr;
   }
 
+  .careers-copy .button {
+    width: 100%;
+  }
+
   .process-section,
   .about-faq {
-    padding-top: 60px;
-    padding-bottom: 64px;
+    padding-top: 56px;
+    padding-bottom: 60px;
   }
 
   .timeline::before {
