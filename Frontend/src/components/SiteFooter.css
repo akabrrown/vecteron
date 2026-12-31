@@ -1,0 +1,208 @@
+/* ==========================================================================
+   MONOLITHIC SITE FOOTER — Compact Editorial Directory
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: #ccd5e6;
+  padding: 68px 0 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle top-edge emerald hairline sweep on scroll reveal */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(126, 226, 180, 0.5) 50%, transparent 100%);
+  transform: scaleX(0.2);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+  pointer-events: none;
+}
+
+.site-footer.is-revealed::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Main 5-Column Grid */
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.55fr repeat(4, minmax(0, 1fr));
+  gap: 44px;
+  padding-bottom: 52px;
+}
+
+.footer-intro {
+  max-width: 270px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  transition: opacity 0.2s ease;
+}
+
+.footer-brand:hover {
+  opacity: 0.88;
+}
+
+.footer-brand svg {
+  width: 32px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.footer-brand strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.footer-brand strong span {
+  color: #7ee2b4;
+}
+
+.footer-intro p {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #a6b4cc;
+}
+
+.footer-utility-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #7ee2b4;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(126, 226, 180, 0.3);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.footer-utility-link:hover {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.footer-utility-link svg {
+  transition: transform 0.22s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.footer-utility-link:hover svg {
+  transform: translateY(2px);
+}
+
+/* Directory Columns */
+.footer-col h3 {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+
+.footer-col a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: #a6b4cc;
+  transition: color 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-col a::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #7ee2b4;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.footer-col a:hover,
+.footer-col a:focus-visible {
+  color: #fff;
+  transform: translateX(12px);
+}
+
+.footer-col a:hover::before,
+.footer-col a:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Bottom Legal & Attribution Bar */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  color: #8f9cb5;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .footer-main {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+
+  .footer-intro {
+    grid-column: 1 / -1;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    padding: 52px 0 26px;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding-bottom: 36px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}

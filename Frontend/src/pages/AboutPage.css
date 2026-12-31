@@ -1,0 +1,529 @@
+/* ==========================================================================
+   ABOUT PAGE — Monolithic Editorial Architecture
+   ========================================================================== */
+
+/* 1. Editorial Hero + Full-Width Visual Banner */
+.about-hero {
+  padding-top: 148px;
+  padding-bottom: 72px;
+  background: radial-gradient(ellipse at 50% 0%, #e9f0f4 0%, transparent 62%);
+}
+
+.about-hero-head {
+  max-width: 760px;
+}
+
+.about-hero h1 {
+  font-size: clamp(38px, 4.8vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -2.4px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 16px 0 22px;
+  text-wrap: balance;
+}
+
+.about-hero h1 span {
+  color: var(--green);
+}
+
+.about-hero-lede {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+.about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.about-hero-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(6, 17, 46, 0.28);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.about-hero-link:hover {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+.about-hero-banner {
+  margin: 48px 0 0;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+  background: #e2e8ee;
+}
+
+.about-hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 2. Vision & Mission: Swiss Hairline Split */
+.values-section {
+  padding-bottom: 84px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #fff;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.value-block {
+  padding: 44px 40px;
+}
+
+.value-block + .value-block {
+  border-left: 1px solid var(--border);
+}
+
+.value-block-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  margin-bottom: 18px;
+}
+
+.value-mission-head {
+  color: var(--navy);
+}
+
+.value-block h2 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.24;
+  letter-spacing: -0.8px;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+.value-block p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+/* Shared About Editorial Header */
+.about-section-head {
+  max-width: 58ch;
+  margin-bottom: 44px;
+}
+
+.about-section-head h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.16;
+  letter-spacing: -1.2px;
+  color: var(--navy);
+  margin: 12px 0 12px;
+}
+
+.about-section-head p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* 3. Executive Leadership */
+.leadership-section {
+  background: #edf1f5;
+  padding: 84px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.leader-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.leader-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.leader-photo {
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+  background: #dde3e9;
+}
+
+.leader-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.25);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.leader-card:hover .leader-photo img {
+  transform: scale(1.04);
+  filter: saturate(1);
+}
+
+.leader-info {
+  padding: 26px 26px 28px;
+}
+
+.leader-info h3 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  color: var(--navy);
+}
+
+.leader-info > span {
+  display: block;
+  font-size: 12px;
+  color: var(--green);
+  margin: 6px 0 12px;
+  font-weight: 600;
+}
+
+.leader-info p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.72;
+}
+
+/* 4. How We Operate: Alternating Center-Line Timeline */
+.process-section {
+  padding-top: 96px;
+  padding-bottom: 92px;
+  max-width: 1020px;
+}
+
+.timeline {
+  position: relative;
+  margin-top: 55px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #dce3e8;
+  transform: translateX(-50%);
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.process-step:last-child {
+  margin-bottom: 0;
+}
+
+.step-copy {
+  text-align: right;
+  padding-left: 20px;
+}
+
+.step-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #fff;
+  background: var(--navy);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.step-copy h3 {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  margin: 14px 0 10px;
+  color: var(--navy);
+}
+
+.step-copy p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.timeline-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--navy);
+  background: var(--surface);
+  justify-self: center;
+  z-index: 1;
+}
+
+.process-step > img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.step-2 .step-copy {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: left;
+  padding-left: 0;
+  padding-right: 20px;
+}
+
+.step-2 .timeline-dot {
+  grid-column: 2;
+  grid-row: 1;
+  border-color: var(--green);
+}
+
+.step-2 > img {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.step-2 .step-label {
+  background: var(--green);
+}
+
+/* 5. Careers */
+.careers-section {
+  background: var(--navy);
+  color: #fff;
+  padding: 84px 0;
+}
+
+.careers-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.careers-copy > .eyebrow {
+  color: #7ee2b4;
+}
+
+.careers-copy > h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: -1.1px;
+  margin: 14px 0 16px;
+}
+
+.careers-copy > p {
+  color: #b8c4d9;
+  font-size: 14.5px;
+  line-height: 1.78;
+  max-width: 50ch;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 28px;
+  margin: 34px 0 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.benefit-item svg {
+  color: #7ee2b4;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.benefit-item h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.benefit-item p {
+  font-size: 12.5px;
+  color: #b3c0d6;
+  line-height: 1.65;
+}
+
+.careers-media {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  background: #0d1d42;
+}
+
+.careers-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 6. Common Inquiries: 2-Column Editorial FAQ */
+.about-faq {
+  padding-top: 88px;
+  padding-bottom: 92px;
+}
+
+.about-faq-layout {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.about-faq-head {
+  position: sticky;
+  top: 108px;
+}
+
+.about-faq-head h2 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  letter-spacing: -1px;
+  color: var(--navy);
+  margin: 12px 0 12px;
+}
+
+.about-faq-head p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .leader-grid {
+    gap: 20px;
+  }
+
+  .process-step {
+    grid-template-columns: 1fr 40px 1fr;
+  }
+
+  .careers-grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 860px) {
+  .about-hero {
+    padding-top: 118px;
+    padding-bottom: 52px;
+  }
+
+  .about-hero-banner {
+    aspect-ratio: 16 / 9;
+    margin-top: 36px;
+  }
+
+  .values-grid,
+  .careers-grid,
+  .about-faq-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .value-block + .value-block {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .leader-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-faq-head {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-hero h1 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+  }
+
+  .value-block {
+    padding: 32px 24px;
+  }
+
+  .leadership-section,
+  .careers-section {
+    padding: 60px 0;
+  }
+
+  .leader-grid,
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .process-section,
+  .about-faq {
+    padding-top: 60px;
+    padding-bottom: 64px;
+  }
+
+  .timeline::before {
+    left: 7px;
+    transform: none;
+  }
+
+  .process-step {
+    grid-template-columns: 16px 1fr;
+    gap: 15px;
+    margin-bottom: 35px;
+  }
+
+  .timeline-dot,
+  .step-2 .timeline-dot {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 8px;
+  }
+
+  .step-copy,
+  .step-2 .step-copy {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+    padding: 0;
+  }
+
+  .process-step > img,
+  .step-2 > img {
+    grid-column: 2;
+    grid-row: 2;
+    height: 195px;
+  }
+}

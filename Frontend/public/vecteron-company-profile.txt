@@ -1,0 +1,20 @@
+VECTERON IT — COMPANY PROFILE (DRAFT)
+=====================================
+
+Overview
+--------
+Vecteron IT is an enterprise technology and digital transformation partner.
+We design, engineer, and operate cloud-native platforms, secure infrastructure,
+data and AI systems, and custom digital products for ambitious organizations.
+
+Core Capabilities
+-----------------
+- Strategy & Design: IT Consulting, UI/UX Design, Branding & Identity
+- Development: Software Development, Web Platforms, Mobile Applications
+- Infrastructure: Cloud Architecture, Network & Infrastructure, Managed IT
+- Next Gen: Cybersecurity (Zero Trust & Compliance), Data & Applied AI
+
+Note
+----
+This is a draft plain-text overview for internal sharing.
+Replace with the approved branded PDF once finalized.

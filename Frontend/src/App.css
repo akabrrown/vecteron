@@ -1,0 +1,111 @@
+/* Shared page utilities: SectionHeading, FAQ accordions, and route fallback. */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 46px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 13px 0;
+}
+
+.section-heading p {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.faq-section {
+  padding-top: 85px;
+  padding-bottom: 95px;
+  max-width: 720px;
+}
+
+.faq-section .section-heading {
+  margin-bottom: 30px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-list details {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 24px;
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  list-style: none;
+  padding: 20px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  font-size: 22px;
+  color: var(--green);
+  font-weight: 400;
+}
+
+.faq-list details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+.faq-list details p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.8;
+  padding: 0 24px 22px 0;
+}
+
+.route-placeholder {
+  min-height: 60vh;
+  padding-block: 152px 100px;
+}
+
+.route-placeholder h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 20px 0;
+}
+
+.route-placeholder p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: 26px;
+  }
+
+  .faq-section {
+    padding-block: 60px;
+  }
+
+  .faq-list details {
+    padding-inline: 18px;
+  }
+
+  .faq-list summary {
+    font-size: 13px;
+  }
+}

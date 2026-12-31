@@ -1,0 +1,744 @@
+/* ==========================================================================
+   HOME PAGE — Editorial Enterprise Architecture (Adapted from HOME.pdf)
+   ========================================================================== */
+
+/* 1. Hero + Trust Bar */
+.home-hero {
+  background: radial-gradient(ellipse at 50% 0%, #eaf0f4 0%, transparent 65%);
+  padding-top: 146px;
+}
+
+.home-hero-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 56px;
+  padding-bottom: 68px;
+}
+
+.home-hero h1 {
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -2.4px;
+  font-weight: 800;
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+.home-hero h1 span {
+  color: var(--green);
+}
+
+.home-hero-lede {
+  margin-top: 22px;
+  font-size: 15.5px;
+  line-height: 1.76;
+  color: var(--muted);
+  max-width: 50ch;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.home-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid #cdd6e0;
+  background: #fff;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.home-hero-secondary:hover {
+  background: #f1f5f8;
+  border-color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.home-hero-media {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #dde4eb;
+  box-shadow: 0 24px 56px -24px rgba(6, 17, 46, 0.22);
+}
+
+.home-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-trust-bar {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+
+.home-trust-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding-block: 22px;
+}
+
+.home-trust-inner span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3.2px;
+  color: #8a95a6;
+}
+
+/* Shared Home Section Headings */
+.home-section-head {
+  max-width: 58ch;
+  margin-bottom: 42px;
+}
+
+.home-section-center {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.home-section-head h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.16;
+  letter-spacing: -1.2px;
+  color: var(--navy);
+  margin-top: 10px;
+}
+
+.home-section-head p {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.home-section-light h2 {
+  color: #fff;
+}
+
+/* 2. Capabilities Grid */
+.home-capabilities {
+  padding-top: 84px;
+  padding-bottom: 88px;
+}
+
+.home-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-cap-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+.home-cap-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 123, 72, 0.35);
+  box-shadow: 0 16px 32px -14px rgba(6, 17, 46, 0.12);
+}
+
+.home-cap-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #e5f3ec;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.home-cap-card:hover .home-cap-icon {
+  background: var(--green);
+  color: #fff;
+}
+
+.home-cap-card h3 {
+  font-size: 15.5px;
+  letter-spacing: -0.25px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.home-cap-card p {
+  font-size: 12.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+/* 3. Industries & Vertical Excellence */
+.home-industries {
+  background: #edf1f5;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 84px 0;
+}
+
+.home-vertical-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.home-vertical-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  background: var(--navy);
+  display: block;
+}
+
+.home-vertical-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-vertical-card:hover img {
+  transform: scale(1.05);
+}
+
+.home-vertical-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, rgba(6, 17, 46, 0.08) 25%, rgba(6, 17, 46, 0.88) 100%);
+  color: #fff;
+}
+
+.home-vertical-overlay h3 {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+}
+
+.home-vertical-overlay p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d4deed;
+}
+
+.home-industry-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-industry-tile {
+  padding: 22px 24px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+.home-industry-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 123, 72, 0.32);
+  box-shadow: 0 14px 28px -14px rgba(6, 17, 46, 0.12);
+}
+
+.home-industry-tile svg {
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.home-industry-tile h3 {
+  font-size: 15.5px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.home-industry-tile p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* 4. Why Enterprise Leaders Partner with Vecteron */
+.home-why {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.home-why-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.home-why-copy h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.16;
+  letter-spacing: -1.2px;
+  color: var(--navy);
+  margin: 12px 0 32px;
+}
+
+.home-reasons-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 28px;
+}
+
+.home-reason-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.home-reason-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e5f3ec;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.home-reason-item h3 {
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.home-reason-item p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.home-why-media {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #dde4eb;
+}
+
+.home-why-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 5. Our Systematic Process (Deep Navy Band) */
+.home-process {
+  background: var(--navy);
+  color: #fff;
+  padding: 84px 0;
+}
+
+.home-process-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.home-process-track::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.home-process-step {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-process-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0d224c;
+  border: 1px solid rgba(126, 226, 180, 0.45);
+  color: #7ee2b4;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.home-process-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7ee2b4;
+  margin-bottom: 6px;
+}
+
+.home-process-step h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.home-process-step p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #b4c1d8;
+  max-width: 22ch;
+}
+
+/* 6. Mastering the Stack */
+.home-stack {
+  padding-top: 76px;
+  padding-bottom: 76px;
+}
+
+.home-stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 820px;
+  margin: auto;
+}
+
+.home-stack-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-stack-pill:hover {
+  border-color: rgba(0, 123, 72, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(6, 17, 46, 0.14);
+}
+
+.home-stack-pill svg {
+  color: var(--green);
+}
+
+/* 7. Success Stories */
+.home-stories {
+  background: #edf1f5;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 84px 0;
+}
+
+.home-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.home-story-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.home-story-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.home-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-story-card:hover .home-story-media img {
+  transform: scale(1.04);
+}
+
+.home-story-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px 30px 30px;
+}
+
+.home-story-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.home-story-sector {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--green);
+}
+
+.home-story-metric {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.home-story-body h3 {
+  font-size: 21px;
+  letter-spacing: -0.45px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.home-story-body blockquote {
+  margin: 0 0 24px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.home-story-author {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-story-author img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.home-story-author strong {
+  display: block;
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.home-story-author span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* 8. Latest Insights */
+.home-insights {
+  padding-top: 84px;
+  padding-bottom: 72px;
+}
+
+.home-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.home-insight-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.28s ease;
+}
+
+.home-insight-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 123, 72, 0.32);
+  box-shadow: 0 18px 36px -14px rgba(6, 17, 46, 0.12);
+}
+
+.home-insight-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #dde4eb;
+}
+
+.home-insight-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-insight-card:hover .home-insight-media img {
+  transform: scale(1.045);
+}
+
+.home-insight-body {
+  padding: 22px 24px 26px;
+}
+
+.home-insight-cat {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.home-insight-body h3 {
+  font-size: 17px;
+  line-height: 1.32;
+  letter-spacing: -0.3px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.home-insight-body p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 9. Final CTA Banner */
+.home-cta {
+  padding-bottom: 88px;
+}
+
+.home-cta-banner {
+  text-align: center;
+  padding: 64px 36px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #061830 0%, #053e31 100%);
+  color: #fff;
+}
+
+.home-cta-banner h2 {
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.16;
+  letter-spacing: -1.3px;
+  max-width: 18ch;
+  margin-inline: auto;
+}
+
+.home-cta-banner p {
+  margin: 16px auto 30px;
+  max-width: 52ch;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #cbe0d8;
+}
+
+.home-cta-button {
+  background: #fff;
+  color: var(--navy);
+}
+
+.home-cta-button:hover {
+  background: #ebf7f1;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .home-cap-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-process-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+
+  .home-process-track::before {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .home-hero {
+    padding-top: 118px;
+  }
+
+  .home-hero-layout,
+  .home-why-grid,
+  .home-stories-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .home-cap-grid,
+  .home-vertical-cards,
+  .home-industry-strip,
+  .home-insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-process-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero h1 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+  }
+
+  .home-cap-grid,
+  .home-vertical-cards,
+  .home-industry-strip,
+  .home-reasons-grid,
+  .home-process-track,
+  .home-insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-cta-banner {
+    padding: 44px 24px;
+  }
+}
